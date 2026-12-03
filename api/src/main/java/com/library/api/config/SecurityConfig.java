@@ -78,6 +78,7 @@ public class SecurityConfig {
                 ).hasRole("ADMIN")
 
                 // Any other request requires authentication.
+                .requestMatchers("/api/auth/register").permitAll()
                 .anyRequest().authenticated()
             )
 
@@ -133,11 +134,12 @@ public class SecurityConfig {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
+}
 
     // User accounts
     // For now, we are using in-memory accounts for learning.
     // These accounts are not stored in MySQL.
+    /* 
     @Bean
     public UserDetailsService userDetailsService(
             PasswordEncoder passwordEncoder) {
@@ -162,3 +164,4 @@ public class SecurityConfig {
         );
     }
 }
+*/
