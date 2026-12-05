@@ -34,7 +34,7 @@ Admins can add, edit and delete books.
 ### 1. Database
 
 ```bash
-mysql -u root -p < db/schema.sql
+mysql -u root -p -e "source db/schema.sql"
 ```
 
 ### 2. Backend (http://localhost:8080)
