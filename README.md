@@ -1,74 +1,99 @@
-# 🌐 Library Management – Combined Project (Backend + Frontend)
+# Library Management System
 
-**Backend** – Spring Boot REST API (Phase 5) that provides user registration, authentication, and full book‑management features.
+A full-stack library app: a **Spring Boot REST API** with MySQL and a **React** frontend.
+Users can register, log in, browse and search books, and borrow or return them.
+Admins can add, edit and delete books.
 
-**Frontend** – React + Vite UI (Phase 6) that consumes the API.
+## Features
 
----
+- User registration with validation (duplicate username and email are rejected)
+- Passwords stored as BCrypt hashes
+- Role-based access: `USER` (browse, borrow, return) and `ADMIN` (manage books)
+- Book CRUD, search by title and author, borrow and return
+- Centralised error handling and input validation
+- Swagger / OpenAPI documentation
+- Role-based React dashboards
 
-## 📚 Backend (Phase 5)
+## Tech stack
 
-* User registration & login (persistent `library_users` table)
-* Role‑based access (`ADMIN` / `USER`)
-* CRUD operations for books
-* Borrow / return handling
-* CORS configured for the React dev server (`http://localhost:5173`)
-* Swagger UI available at `/swagger-ui.html` (optional)
+| Layer | Technology |
+|---|---|
+| Backend | Java 21, Spring Boot 4, Spring Security, Spring Data JPA |
+| Database | MySQL 8 |
+| Frontend | React 19, Vite |
+| Build | Maven (wrapper included) |
 
-See the full backend documentation in **`backend/README.md`** (or the root of the repository before this merge).
+## Prerequisites
 
----
+- JDK 21
+- MySQL 8
+- Node.js 20+ and npm
 
-## 🌐 Frontend (Phase 6)
+## Setup
 
-* React 19 + Vite development environment
-* Login / registration UI that talks to the backend API
-* Admin dashboard (book CRUD) and member dashboard (browse & borrow)
-
-The detailed frontend guide lives in **`frontend/README.md`**.
-
----
-
-## 🚀 Getting Started (both parts)
+### 1. Database
 
 ```bash
-# Clone the repo
-git clone https://github.com/Abhi2-12/LibraryManagement.git
-cd LibraryManagement
+mysql -u root -p -e "source db/schema.sql"
 ```
 
-### Backend
+### 2. Backend (http://localhost:8080)
+
+PowerShell:
+
+```powershell
+cd api
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "your_mysql_password"
+.\mvnw spring-boot:run
+```
+
+macOS / Linux:
+
 ```bash
-# Switch to backend branch (already merged into main)
-# (no extra checkout needed)
-# Configure DB in src/main/resources/application.properties
-#   spring.datasource.url=jdbc:mysql://localhost:3306/library_db
-#   spring.datasource.username=YOUR_USER
-#   spring.datasource.password=YOUR_PASS
-#   spring.jpa.hibernate.ddl-auto=update   # creates tables automatically
-
-# Build & run
-mvn clean package                # or ./gradlew bootJar
-java -jar target/*.jar            # runs on http://localhost:8080
+cd api
+export DB_USERNAME=root DB_PASSWORD=your_mysql_password
+./mvnw spring-boot:run
 ```
 
-### Frontend
+API docs: http://localhost:8080/swagger-ui.html
+
+### 3. Frontend (http://localhost:5173)
+
 ```bash
 cd frontend
 npm install
-npm run dev   # opens http://localhost:5173
+npm run dev
 ```
 
-The frontend expects the backend at `http://localhost:8080`. Adjust the base URL in `src/components/Login.jsx` if needed.
+### 4. Create an admin
 
----
+New accounts always get the `USER` role. Register in the app, then promote yourself:
 
-## 📦 Docker (optional)
+```sql
+UPDATE library_users SET role = 'ADMIN' WHERE username = 'your_username';
+```
 
-You can build a single Docker image that runs both the API and serves the built React app from `frontend/dist/` (setup left as an exercise).
+## Project structure
 
----
+```
+api/        Spring Boot backend (controller, service, repository, model, dto, config)
+frontend/   React + Vite frontend
+db/         SQL schema
+```
 
-## 👨‍💻 Author
+## Roadmap
 
-**Md. Anamul Hassan Abhi** – [@Abhi2-12](https://github.com/Abhi2-12)
+- [ ] Token-based authentication (JWT) and logout
+- [ ] Forgot / reset password by email
+- [ ] Rate limiting and security hardening
+- [ ] Docker and deployment
+
+## Earlier versions
+
+This project grew in phases. The console and JDBC versions are kept on the
+`phase-1-oop` to `phase-3-authentication` branches.
+
+## Author
+
+Md. Anamul Hassan Abhi, [@Abhi2-12](https://github.com/Abhi2-12)
